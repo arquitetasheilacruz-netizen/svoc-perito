@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>SVoc: O Perito ao Seu Lado</title>
-<link rel="manifest" href="/manifest.json" />
+<link rel="manifest" href="manifest.json" />
 <style>
   :root { --az1:#0b1f3a; --az2:#15437d; --az3:#1e62b5; --az4:#eaf2fb; --bd:#cbdcf0; --bg:#f4f7fb; }
   * { box-sizing:border-box; margin:0; padding:0; font-family:'Segoe UI',Arial,sans-serif; }
@@ -28,7 +28,7 @@
   .btn { background:var(--az2); color:#fff; border:none; padding:9px 14px; border-radius:7px; font-size:13px; font-weight:600; cursor:pointer; margin-right:6px; margin-bottom:6px; }
   .btn-w { background:#185abd; }
   .btn-s { background:#157347; }
-  .out { background:#f9fbfe; border:1.5px solid var(--bd); border-radius:8px; padding:20px; font-family:'Times New Roman',serif; font-size:14.5px; line-height:1.6; white-space:pre-wrap; margin-top:10px; }
+  .out { background:#f9fbfe; border:1.5px solid var(--bd); border-radius:8px; padding:18px; font-family:'Times New Roman',serif; font-size:14.5px; line-height:1.6; white-space:pre-wrap; margin-top:10px; }
   .chk { display:flex; gap:10px; padding:10px; border:1px solid var(--bd); border-radius:7px; margin-bottom:7px; cursor:pointer; font-size:13.5px; }
   .chk.ok { background:#edf7f1; text-decoration:line-through; color:#496b58; }
   table { width:100%; border-collapse:collapse; margin-top:10px; font-size:13px; }
@@ -38,12 +38,10 @@
   .sec.active { display:block; }
   .mob-nav { display:none; }
   @media(max-width:850px){
-    .side { display:none; }
-    .main { margin-left:0; padding:14px 14px 85px; }
-    .g2, .g3 { grid-template-columns:1fr; }
-    .mob-nav { display:flex; position:fixed; bottom:0; left:0; right:0; background:#0b1f3a; padding:6px 4px; overflow-x:auto; z-index:99; border-top:2px solid #1e62b5; }
-    .mob-nav button { flex:1; min-width:64px; background:none; border:none; color:#cbdcf0; font-size:10.5px; font-weight:600; padding:6px 3px; cursor:pointer; display:flex; flex-direction:column; align-items:center; gap:2px; }
-    .mob-nav button.active { color:#fff; background:#15437d; border-radius:6px; }
+    .side{display:none;} .main{margin-left:0;padding:14px 14px 85px;} .g2,.g3{grid-template-columns:1fr;}
+    .mob-nav{display:flex;position:fixed;bottom:0;left:0;right:0;background:#0b1f3a;padding:6px 4px;overflow-x:auto;z-index:99;border-top:2px solid #1e62b5;}
+    .mob-nav button{flex:1;min-width:64px;background:none;border:none;color:#cbdcf0;font-size:10.5px;font-weight:600;padding:6px 3px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;}
+    .mob-nav button.active{color:#fff;background:#15437d;border-radius:6px;}
   }
 </style>
 </head>
@@ -73,7 +71,7 @@
 </nav>
 <main class="main">
   <div class="bar">
-    <div><strong style="font-size:13px;color:var(--az1);">STATUS DO SISTEMA:</strong> <span id="okBadge" style="font-size:11px;background:#157347;color:#fff;padding:2px 8px;border-radius:10px;">Ativo v5.0 Completo ✓</span></div>
+    <div><strong style="font-size:13px;color:var(--az1);">STATUS DO SISTEMA:</strong> <span id="okBadge" style="font-size:11px;background:#dc3545;color:#fff;padding:2px 7px;border-radius:10px;">Carregando</span></div>
     <div>
       <button type="button" class="pill active" onclick="obj('pat',this)">🏗️ Patologias</button>
       <button type="button" class="pill" onclick="obj('mar',this)">🪚 Marcenaria</button>
@@ -92,79 +90,46 @@
         <div class="fg"><label>Registro Profissional (CAU / CREA)</label><input id="rg" placeholder="Arquiteta e Urbanista - CAU A25972-1" oninput="upd()"></div>
       </div>
       <div class="g2">
-        <div class="fg"><label>Parte Autora / Contratante (Qualificação completa)</label><input id="au" placeholder="Nome completo, CPF, Endereço, Telefone" oninput="upd()"></div>
-        <div class="fg"><label>Parte Ré / Empresa Contratada</label><input id="re" placeholder="Nome da Parte Ré / Empresa" oninput="upd()"></div>
+        <div class="fg"><label>Parte Autora / Contratante</label><input id="au" placeholder="Nome completo da Parte Autora / Cliente" oninput="upd()"></div>
+        <div class="fg"><label>Parte Ré / Empresa Contratada</label><input id="re" placeholder="Nome da Parte Ré" oninput="upd()"></div>
       </div>
       <div class="g3">
-        <div class="fg"><label>Seu Nome Completo</label><input id="pe" placeholder="Sheila Vieira de Oliveira e Cruz" oninput="upd()"></div>
-        <div class="fg"><label>Cidade e Data da Peça</label><input id="cid" placeholder="Goiânia, 27 de novembro de 2026" oninput="upd()"></div>
-        <div class="fg"><label>Prazo de Entrega (dias úteis)</label><input id="prz" value="30" oninput="upd()"></div>
+        <div class="fg"><label>Seu Nome Completo</label><input id="pe" placeholder="Seu nome profissional" oninput="upd()"></div>
+        <div class="fg"><label>Cidade e Data</label><input id="cid" placeholder="Goiânia, 27 de novembro de 2026" oninput="upd()"></div>
+        <div class="fg"><label>Prazo Entrega (dias úteis)</label><input id="prz" value="30" oninput="upd()"></div>
       </div>
       <div class="g2">
-        <div class="fg"><label>Data e Hora da Vistoria</label><input id="dt" placeholder="17/11/2026 às 09h00" oninput="upd()"></div>
-        <div class="fg"><label>Endereço do Imóvel Vistoriado</label><input id="en" placeholder="Av. T-5, nº 441, Setor Bueno, Goiânia/GO" oninput="upd()"></div>
-      </div>
-      <div class="g2">
-        <div class="fg"><label>Dados do Contrato Objeto (Data e Valor)</label><input id="ctrInfo" placeholder="Celebrado em 01/03/2024 no valor de R$ 580.000,00" oninput="upd()"></div>
-        <div class="fg"><label>Link do Acervo de Fotos / Vídeos (Google Drive)</label><input id="drvLink" placeholder="https://google.com..." oninput="upd()"></div>
+        <div class="fg"><label>Data e Hora da Vistoria</label><input id="dt" placeholder="16 e 17/11/2026 às 09h00" oninput="upd()"></div>
+        <div class="fg"><label>Endereço Completo do Imóvel Vistoriado</label><input id="en" placeholder="Rua, nº, Bairro, Cidade/UF" oninput="upd()"></div>
       </div>
       <button type="button" class="btn btn-s" onclick="save()">💾 Salvar Dados</button><span id="msg" style="font-size:13px;color:#157347;font-weight:700;"></span>
     </div>
   </section>
   <section id="sec-chk" class="sec"><div class="card"><h2>✅ Checklist de Vistoria (<span id="lChk">Patologias Construtivas</span>)</h2><div id="bChk"></div></div></section>
-
-    <section id="sec-gut" class="sec">
+  <section id="sec-gut" class="sec">
     <div class="card">
-      <h2>📊 Planilha Detalhada IBAPE (9 Etapas) &amp; Matriz GUT</h2>
+      <h2>📊 Planilha IBAPE (9 Etapas) &amp; Matriz GUT</h2>
       <div class="g2">
         <div class="fg"><label>Seccional IBAPE Estadual</label>
           <select id="ib" onchange="upd()">
-            <option value="IBAPE-GO (Instituto Brasileiro de Avaliações e Perícias de Engenharia de Goiás)">IBAPE-GO (Goiás)</option>
-            <option value="IBAPE-RJ (Instituto Brasileiro de Avaliações e Perícias de Engenharia do Rio de Janeiro)">IBAPE-RJ (Rio de Janeiro)</option>
-            <option value="IBAPE-SP (Instituto Brasileiro de Avaliações e Perícias de Engenharia de São Paulo)">IBAPE-SP (São Paulo)</option>
-            <option value="IBAPE-SC (Instituto Brasileiro de Avaliações e Perícias de Engenharia de Santa Catarina)">IBAPE-SC (Santa Catarina)</option>
-            <option value="IBAPE-PR (Instituto Brasileiro de Avaliações e Perícias de Engenharia do Paraná)">IBAPE-PR (Paraná)</option>
-            <option value="IBAPE-MG (Instituto Brasileiro de Avaliações e Perícias de Engenharia de Minas Gerais)">IBAPE-MG (Minas Gerais)</option>
+            <option value="IBAPE-GO (Goiás)">IBAPE-GO (Goiás)</option><option value="IBAPE-RJ (Rio de Janeiro)">IBAPE-RJ (Rio de Janeiro)</option>
+            <option value="IBAPE-SP (São Paulo)">IBAPE-SP (São Paulo)</option><option value="IBAPE-SC (Santa Catarina)">IBAPE-SC (Santa Catarina)</option>
+            <option value="IBAPE-PR (Paraná)">IBAPE-PR (Paraná)</option><option value="IBAPE-MG (Minas Gerais)">IBAPE-MG (Minas Gerais)</option>
             <option value="IBAPE Nacional">IBAPE Nacional</option>
           </select>
         </div>
-        <div class="fg"><label>Valor da Hora Técnica IBAPE (R$)</label><input type="number" id="vh" value="480" oninput="calc()"></div>
+        <div class="fg"><label>Hora Técnica IBAPE (R$)</label><input type="number" id="vh" value="480" oninput="calc()"></div>
       </div>
       <div class="g3">
         <div class="fg"><label>1. Leitura dos autos (h)</label><input type="number" id="e1" value="2" oninput="calc()"></div>
         <div class="fg"><label>2. Contrato e projetos (h)</label><input type="number" id="e2" value="2" oninput="calc()"></div>
-        <div class="fg"><label>3. Planejamento/petições (h)</label><input type="number" id="e3" value="1" oninput="calc()"></div>
-        <div class="fg"><label>4. Deslocamento vistoria (h)</label><input type="number" id="e4" value="2" oninput="calc()"></div>
-        <div class="fg"><label>5. Diligência in loco (h)</label><input type="number" id="e5" value="3" oninput="calc()"></div>
-        <div class="fg"><label>6. Pesquisa e cálculos (h)</label><input type="number" id="e6" value="3" oninput="calc()"></div>
-        <div class="fg"><label>7. Levantamento fotográfico (h)</label><input type="number" id="e7" value="3" oninput="calc()"></div>
-        <div class="fg"><label>8. Quesitos/Esclarecimentos (h)</label><input type="number" id="e8" value="3" oninput="calc()"></div>
-        <div class="fg"><label>9. Redação Laudo/Parecer (h)</label><input type="number" id="e9" value="20" oninput="calc()"></div>
-      </div>
-      <div class="g2">
-        <div class="fg"><label>Total de Horas</label><input id="th" readonly style="background:var(--az4);font-weight:700;"></div>
-        <div class="fg"><label>Valor Total</label><input id="tt" readonly style="background:var(--az4);font-weight:700;"></div>
-      </div>
-      <div class="g2">
-        <div class="fg"><label>Anomalia Matriz GUT</label><input id="gd" placeholder="Ex: Sanca em MDF colada sem chassi metálico na laje"></div>
-        <div class="g3">
-          <div class="fg"><label>G</label><select id="gg"><option>5</option><option>4</option><option selected>3</option><option>2</option><option>1</option></select></div>
-          <div class="fg"><label>U</label><select id="gu"><option>5</option><option>4</option><option selected>3</option><option>2</option><option>1</option></select></div>
-          <div class="fg"><label>T</label><select id="gt"><option>5</option><option>4</option><option selected>3</option><option>2</option><option>1</option></select></div>
-        </div>
-      </div>
-      <button type="button" class="btn" onclick="addG()">+ Inserir na Matriz GUT</button>
-      <table><thead><tr><th>Anomalia</th><th>G</th><th>U</th><th>T</th><th>Nota</th><th>Nível</th></tr></thead><tbody id="tbG"></tbody></table>
-    </div>
-  </section>
-  <section id="sec-hon" class="sec">
+
+        <section id="sec-hon" class="sec">
     <div class="card">
       <h2>💰 Proposta de Honorários (Perito) / Contrato Particular (Assistente)</h2>
       <div class="g2">
-        <div class="fg"><label>Auxiliar Técnico (Perito) ou Parcelamento (Assistente)</label>
-          <select id="aux" onchange="upd()"><option value="nao">Padrão / À vista</option><option value="sim">Incluir Auxiliar Técnico / Parcelamento</option></select>
-        </div>
-        <div class="fg"><label>Nome Auxiliar Técnico ou Condição de Parcelas</label><input id="auxNome" value="Pagamento em 6 parcelas iguais via PIX todo quinto dia útil do mês" oninput="upd()"></div>
+        <div class="fg"><label>Auxiliar Técnico (Perito) ou Parcelamento (Assistente)</label><select id="aux" onchange="upd()"><option value="nao">Padrão / À vista</option><option value="sim">Incluir Auxiliar Técnico / Parcelamento</option></select></div>
+        <div class="fg"><label>Nome Auxiliar Técnico ou Condição de Parcelamento</label><input id="auxNome" value="Pagamento parcelado via PIX todo 5º dia útil" oninput="upd()"></div>
       </div>
       <button type="button" class="btn" onclick="cp('dHon')">📋 Copiar</button><button type="button" class="btn btn-w" onclick="wd('dHon','Honorarios_ou_Contrato_SVoc')">📄 Baixar Word (.doc)</button>
       <div class="out" id="dHon"></div>
@@ -172,32 +137,30 @@
   </section>
   <section id="sec-mar" class="sec">
     <div class="card">
-      <h2>📅 Marcação da Perícia / Termo de Agendamento</h2>
+      <h2>📅 Marcação da Perícia / Agendamento Técnico</h2>
       <div class="g3">
         <div class="fg"><label>Banco / Instituição</label><input id="bk" placeholder="NU Pagamentos S.A. (0260)" oninput="upd()"></div>
         <div class="fg"><label>Agência e Conta</label><input id="cc" placeholder="Ag: 0001 | CC: 000000-0" oninput="upd()"></div>
         <div class="fg"><label>CPF e Chave PIX</label><input id="px" placeholder="CPF / PIX" oninput="upd()"></div>
       </div>
-      <div class="fg"><label>Cláusula de Acesso em Altura / Andaime / Drone / EPIs (NR-35)?</label>
-        <select id="nr35" onchange="upd()"><option value="nao">Não se aplica</option><option value="sim">Sim (Custeado pelas partes)</option></select>
-      </div>
+      <div class="fg"><label>Cláusula de Acesso em Altura / Andaime / Drone / EPIs (NR-35)?</label><select id="nr35" onchange="upd()"><option value="nao">Não se aplica</option><option value="sim">Sim (Custeado pelas partes)</option></select></div>
       <button type="button" class="btn" onclick="cp('dMar')">📋 Copiar</button><button type="button" class="btn btn-w" onclick="wd('dMar','Marcacao_SVoc')">📄 Baixar Word (.doc)</button>
       <div class="out" id="dMar"></div>
     </div>
   </section>
   <section id="sec-lau" class="sec">
     <div class="card">
-      <h2>📐 Laudo Pericial / Parecer Técnico Completo (<span id="lLau">Patologias Construtivas</span>)</h2>
+      <h2>📐 Laudo Técnico Pericial / Parecer Técnico Completo (<span id="lLau">Patologias Construtivas</span>)</h2>
       <div id="boxLaudoPat">
         <div class="g2">
-          <div class="fg"><label>Ambiente / Item (Ex: 6.1 Cozinha - Armários e Ferragens)</label><input id="lAmb" placeholder="Ambiente e título do item"></div>
-          <div class="fg"><label>Constatação Física e Medição Instrumental</label><input id="lCon" placeholder="O que foi constatado e medido com laser/inclinômetro"></div>
+          <div class="fg"><label>Ambiente / Item (Ex: 6.1 Cozinha - Desnivelamento e Dobradiças)</label><input id="lAmb" placeholder="Ambiente e título"></div>
+          <div class="fg"><label>Constatação Física e Instrumento (Laser / Inclinômetro)</label><input id="lCon" placeholder="O que foi constatado e medido"></div>
         </div>
         <div class="g2">
           <div class="fg"><label>Análise Técnica e Normativa</label><input id="lAna" placeholder="Fundamentação técnica da anomalia"></div>
-          <div class="fg"><label>Conclusão e Medida Corretiva / Reposição (R$)</label><input id="lMed" placeholder="Conclusão pontual, reparo/substituição e estimativa R$"></div>
+          <div class="fg"><label>Conclusão e Medida Corretiva</label><input id="lMed" placeholder="Conclusão e reparo/substituição indicada"></div>
         </div>
-        <button type="button" class="btn" onclick="addAnom()">+ Adicionar Constatação</button>
+        <button type="button" class="btn" onclick="addAnom()">+ Adicionar Constatação ao Documento</button>
       </div>
       <div id="boxLaudoAva" style="display:none;">
         <div class="g2">
@@ -225,9 +188,9 @@
       <h2>🎯 Quesitos (Respostas Binárias ou Formulação Estratégica)</h2>
       <div class="g2">
         <div class="fg"><label>Texto do Quesito</label><input id="qTxt" placeholder="Digite o quesito"></div>
-        <div class="fg"><label>Resposta Binária (para Perito)</label><select id="qTip"><option value="Não">Não.</option><option value="Sim">Sim.</option><option value="Prejudicado">Prejudicado. (Art. 473, § 2º CPC)</option></select></div>
+        <div class="fg"><label>Enquadramento Binário (Perito)</label><select id="qTip"><option value="Não">Não.</option><option value="Sim">Sim.</option><option value="Prejudicado">Prejudicado. (Art. 473, § 2º CPC)</option></select></div>
       </div>
-      <div class="fg"><label>Fundamentação Fática / Objetivo Técnico</label><input id="qFun" placeholder="Fundamentação técnica e instrumental"></div>
+      <div class="fg"><label>Fundamentação Fática e Instrumental</label><input id="qFun" placeholder="Comprovação técnica e normativa"></div>
       <button type="button" class="btn" onclick="addQue()">+ Inserir Quesito</button>
       <button type="button" class="btn" onclick="cp('dQue')">📋 Copiar</button><button type="button" class="btn btn-w" onclick="wd('dQue','Quesitos_SVoc')">📄 Baixar Word (.doc)</button>
       <div class="out" id="dQue"></div>
@@ -236,71 +199,20 @@
   <section id="sec-imp" class="sec">
     <div class="card">
       <h2>🛡️ Réplica (Perito) / Parecer Divergente (Assistente)</h2>
-      <div class="fg"><label>Ponto Impugnado ou Omissão do Laudo Oficial</label><input id="iPon" oninput="upd()"></div>
-      <div class="fg"><label>Refutação Técnica, Provas e Medições</label><input id="iRef" oninput="upd()"></div>
-
-      
----
-
-### PARTE 3 — Motor Completo com Todos os Textos Integrais (Objetivo, 14 Conceitos NBR 13752, Ressalvas Técnicas, Natureza Estrutural, Danos Materiais e Conclusão):
-
-```html
+      <div class="fg"><label>Ponto Impugnado ou Omissão do Laudo</label><input id="iPon" oninput="upd()"></div>
+      <div class="fg"><label>Refutação Técnica e Provas Instrumentais</label><input id="iRef" oninput="upd()"></div>
+      <button type="button" class="btn" onclick="cp('dImp')">📋 Copiar</button><button type="button" class="btn btn-w" onclick="wd('dImp','Replica_ou_Impugnacao_SVoc')">📄 Baixar Word (.doc)</button>
+      <div class="out" id="dImp"></div>
+    </div>
+  </section>
+</main>
 <script>
-var O='pat';
-var G=[{d:'Sanca em MDF suspensa fixada por colagem química sem chassi metálico na laje (Risco de colapso)',g:5,u:5,t:5}];
-var ANOMS=[{
-  amb:'6.1 Cozinha - Desnivelamento de Módulos Aéreos, Assimetria e Ferragens',
-  con:'Mediante projeção de nível a laser de linhas cruzadas e aferição com inclinômetro digital de precisão, comprovou-se que os armários superiores encontram-se em cotas horizontais divergentes entre si, com desvios angulares de 0,30°, 0,55° e 0,65°. Constatou-se ainda divergência de marca/acabamento nas dobradiças (Blum niquelada em vez de Eclisse Fosco contratada), ausência de parafusos estruturais e mistura de cabeças chata e panela.',
-  ana:'A instalação de dobradiças fora de nível (até 2,05°) rompe a colinearidade do eixo de rotação, gerando sobrecarga concentrada, fadiga prematura e arrancamento progressivo das fibras do MDF. A supressão do afastamento técnico (barroteamento) e a colagem direta transferem irregularidades e umidade da alvenaria ao substrato.',
-  med:'Anomalias endógenas estruturais de fabricação e montagem, incompatíveis com simples regulagem, exigindo desmontagem e substituição integral dos módulos comprometidos.'
-}];
+var O='pat',G=[{d:'Desnivelamento de prateleiras/módulos e dobradiças sem parafusos de ancoragem',g:4,u:4,t:4}];
+var ANOMS=[{amb:'6.1 Cozinha e Ferragens - Desnivelamento e Patologias de Fixação',con:'Mediante projeção de nível a laser de linhas cruzadas e aferição com inclinômetro digital de precisão, comprovaram-se desvios angulares entre 0,30° e 2,05°, além de mistura de parafusos (cabeça chata no caneco e panela no calço), ausência de parafuso no furo inferior do caneco e divergência de especificação contratual.',ana:'Quando dobradiças e módulos são instalados fora de prumo/nível, perde-se a colinearidade do eixo de rotação, gerando sobrecarga concentrada, atrito mecânico, esmagamento das fibras do MDF/MDP e cedimento progressivo das folhas.',med:'Anomalia endógena de natureza estrutural e executiva, não corrigível por mera regulagem superficial, exigindo refazimento/substituição dos componentes comprometidos conforme projeto executivo.'}];
 var AMOS=[{end:'R. Pioneiro Bernardo Duqueses',val:360000,met:78,ff:0.9,fc:1.0,fcub:0.951},{end:'R. Yutaka Shima, 131',val:550000,met:70,ff:0.9,fc:0.75,fcub:0.964}];
-var QUES=[{q:'Queira o Sr. Perito informar se os serviços foram executados em conformidade com o projeto executivo aprovado, o contrato e as normas técnicas da ABNT.',t:'Não',f:'Conforme demonstrado nas medições instrumentais com inclinômetro digital e nível a laser descritas neste documento, constataram-se anomalias endógenas estruturais de fabricação, dimensionamento e montagem em desacordo com o projeto executivo e as normas técnicas vigentes.'}];
+var QUES=[{q:'Queira o Perito informar se os serviços foram executados em conformidade com o projeto executivo e as normas técnicas.',t:'Não',f:'Conforme medições instrumentais com nível a laser e inclinômetro digital registradas no corpo técnico do trabalho, constataram-se anomalias endógenas de fabricação, montagem e acabamento em desacordo com o projeto executivo, o contrato e as normas vigentes da ABNT.'}];
 var C={
-  pat:['Conferir projeto executivo, memorial descritivo e alterações manuscritas no contrato.','Registrar foto panorâmica de cada ambiente antes dos detalhes patológicos.','Fotografar fissuras e desníveis sempre com fissurômetro, inclinômetro digital ou nível a laser encostado.','Verificar umidade, infiltração, estanqueidade e juntas de dilatação.','Assinar Termo de Diligência com todos os presentes.'],
-  mar:['Confrontar contrato, orçamento e projeto executivo com cada módulo instalado por ambiente.','Fotografar prumo, nível e esquadro com nível a laser de linhas cruzadas ou inclinômetro digital encostado na peça.','Inspecionar dobradiças quanto à marca/acabamento contratado, ausência de parafusos e mistura de cabeças (chata vs. panela).','Verificar descolamento de fitas de borda (NBR 16332), afastamento técnico (barroteamento) e uso de adesivo PUR em áreas molhadas.','Verificar ancoragem estrutural de sancas/tetos em MDF e armários aéreos quanto a risco de colapso.'],
+  pat:['Conferir projeto executivo, memorial descritivo e eventuais alterações manuscritas no contrato.','Registrar foto panorâmica de cada ambiente antes dos detalhes patológicos.','Fotografar fissuras e desníveis sempre com fissurômetro, nível a laser ou inclinômetro digital encostado.','Verificar umidade, infiltração, estanqueidade e juntas de dilatação.','Assinar Termo de Diligência com todos os presentes.'],
+  mar:['Confrontar contrato e projeto executivo com cada módulo instalado por ambiente.','Fotografar prumo, nível e esquadro com nível a laser ou inclinômetro digital encostado na peça.','Inspecionar dobradiças quanto à ausência de parafusos, mistura de cabeças (chata vs. panela) e marca/acabamento contratado.','Verificar descolamento de fitas de borda (NBR 16332), subestrutura de afastamento em paredes e uso de adesivo PUR em áreas molhadas.','Verificar estruturas suspensas/sancas em MDF quanto à existência de chassi metálico ancorado na laje (risco de ruptura frágil).'],
   ava:['Vistoriar interna e externamente o imóvel avaliando e o entorno geoeconômico.','Coletar amostras contemporâneas de mercado na mesma região.','Confirmar área privativa real, vagas, andar e fontes informantes.','Executar saneamento amostral e aplicar fatores Ff, Fc e Fcub (NBR 14653-2).','Enquadrar nos Graus de Fundamentação e Precisão da ABNT NBR 14653-2.']
 };
-function aba(id,b){document.querySelectorAll('.sec').forEach(function(s){s.classList.remove('active');});document.getElementById('sec-'+id).classList.add('active');document.querySelectorAll('.nav').forEach(function(n){n.classList.toggle('active',n.getAttribute('data-sec')===id);});}
-function obj(o,b){O=o;document.querySelectorAll('.pill').forEach(function(p){p.classList.remove('active');});b.classList.add('active');var nm={pat:'Patologias Construtivas',mar:'Marcenaria e Móveis Planejados',ava:'Avaliação de Imóveis (Inferência Estatística)'};document.getElementById('lChk').innerText=nm[o];document.getElementById('lLau').innerText=nm[o];document.getElementById('boxLaudoPat').style.display=(o==='ava'?'none':'block');document.getElementById('boxLaudoAva').style.display=(o==='ava'?'block':'none');rChk();upd();}
-function rChk(){document.getElementById('bChk').innerHTML=C[O].map(function(t,i){return '<label class="chk" onclick="this.classList.toggle(\'ok\')"><input type="checkbox"><span><strong>'+(i+1)+'.</strong> '+t+'</span></label>';}).join('');}
-function mo(v){return 'R$ '+v.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});}
-function calc(){var vh=+document.getElementById('vh').value||0,tot=0;for(var i=1;i<=9;i++){tot+=(+document.getElementById('e'+i).value||0);}document.getElementById('th').value=tot+' horas';document.getElementById('tt').value=mo(vh*tot);upd();}
-function addG(){var d=document.getElementById('gd').value;if(!d)return;G.push({d:d,g:+document.getElementById('gg').value,u:+document.getElementById('gu').value,t:+document.getElementById('gt').value});document.getElementById('gd').value='';rG();}
-function rG(){document.getElementById('tbG').innerHTML=G.map(function(i){var n=i.g*i.u*i.t;return '<tr><td>'+i.d+'</td><td>'+i.g+'</td><td>'+i.u+'</td><td>'+i.t+'</td><td><b>'+n+'</b></td><td>'+(n>=80?'Crítica':n>=45?'Alta':'Média')+'</td></tr>';}).join('');upd();}
-function addAnom(){var amb=document.getElementById('lAmb').value;if(!amb)return;ANOMS.push({amb:amb,con:document.getElementById('lCon').value,ana:document.getElementById('lAna').value,med:document.getElementById('lMed').value});document.getElementById('lAmb').value='';upd();}
-function addAmo(){var end=document.getElementById('aEnd').value;if(!end)return;AMOS.push({end:end,val:+document.getElementById('aVal').value||0,met:+document.getElementById('aMet').value||1,ff:+document.getElementById('aFf').value||1,fc:+document.getElementById('aFc').value||1,fcub:+document.getElementById('aFcub').value||1});document.getElementById('aEnd').value='';upd();}
-function addQue(){var q=document.getElementById('qTxt').value;if(!q)return;QUES.push({q:q,t:document.getElementById('qTip').value,f:document.getElementById('qFun').value});document.getElementById('qTxt').value='';upd();}
-function upd(){
-  var at=document.getElementById('at').value,pr=document.getElementById('pr').value||'[PROCESSO]',ju=document.getElementById('ju').value||'[JUÍZO / VARA]',rg=document.getElementById('rg').value||'[CAU/CREA]',au=document.getElementById('au').value||'[PARTE AUTORA / CONTRATANTE]',re=document.getElementById('re').value||'[PARTE RÉ / CONTRATADA]',pe=document.getElementById('pe').value||'[SEU NOME]',cid=document.getElementById('cid').value||'[CIDADE, DATA]',prz=document.getElementById('prz').value||'30',dt=document.getElementById('dt').value||'[DATA/HORA]',en=document.getElementById('en').value||'[ENDEREÇO]',ib=document.getElementById('ib').value,vh=+document.getElementById('vh').value||480;
-  var ctrInfo=document.getElementById('ctrInfo').value||'[DADOS DO CONTRATO OBJETO]';
-  var drvLink=document.getElementById('drvLink').value||'';
-  var isAT=(at.indexOf('Assistente')!==-1);
-  var et=['Leitura e análise dos autos','Leitura, análise e interpretação do contrato e projetos','Elaboração de petições/quesitos e planejamento','Deslocamento para vistoria in loco','Realização da diligência pericial/técnica','Pesquisa técnica, cálculos e interpretação','Levantamento fotográfico geral e detalhado','Resposta/formulação de quesitos e esclarecimentos','Elaboração, redação, revisão e montagem final'];
-  var totH=0,ln=[];
-  for(var i=1;i<=9;i++){var hi=+document.getElementById('e'+i).value||0;totH+=hi;ln.push('- '+et[i-1]+': '+hi+' h ('+mo(hi*vh)+')');}
-  var tt=mo(vh*totH),bk=document.getElementById('bk').value||'[BANCO]',cc=document.getElementById('cc').value||'[AGÊNCIA E CONTA]',px=document.getElementById('px').value||'[CPF / CHAVE PIX]';
-
-  if(isAT){
-    document.getElementById('dHon').innerText =
-      'CONTRATO DE PRESTAÇÃO DE SERVIÇO DE VISTORIA TÉCNICA / PARECER TÉCNICO\n\n'+
-      'CONTRATANTE:\n'+au+'\nEndereço do Objeto Vistoriado: '+en+'\n\n'+
-      'CONTRATADA:\n'+pe+', '+rg+', Perito(a) Técnico(a) Judicial e Assistente Técnico(a).\n\n'+
-      'Por este instrumento particular, as partes têm entre si justo e contratado o que segue, a serem pagos à CONTRATADA mediante emissão de recibo:\n\n'+
-      '1. OBJETO — ASSISTÊNCIA TÉCNICA EM PROCESSO JUDICIAL / EXTRAJUDICIAL\n'+
-      'Este contrato tem como objeto a prestação dos serviços de Assistência Técnica em processo judicial (Processo nº '+pr+' — '+ju+') ou vistoria técnica extrajudicial em conformidade com a ABNT NBR 13752, abrangendo:\n'+
-      '1) Vistoria técnica presencial/online e elaboração do Parecer Técnico fundamentado;\n'+
-      '2) Elaboração dos quesitos técnicos estratégicos;\n'+
-      '3) Acompanhamento presencial da perícia/diligência oficial (Art. 466, § 2º, CPC);\n'+
-      '4) Impugnação técnica do laudo pericial ou manifestação divergente (Art. 477, § 1º, CPC).\n\n'+
-      '2. PREÇO E CONDIÇÕES DE PAGAMENTO\n'+
-      'Pelos serviços discriminados, a CONTRATANTE pagará à CONTRATADA o valor total de '+tt+' (calculado com base em '+totH+' horas técnicas x '+mo(vh)+' — referência '+ib+'), mediante transferência/PIX:\n'+
-      '- Instituição: '+bk+' | Agência/Conta: '+cc+'\n'+
-      '- Chave PIX: '+px+'\n'+
-      '- Condição de Pagamento: '+document.getElementById('auxNome').value+'\n\n'+
-      '3. OBRIGAÇÕES DA CONTRATADA\n'+
-      '- Realizar vistoria técnica minuciosa no objeto da demanda, registrando evidências fotográficas e medições instrumentais;\n'+
-      '- Elaborar o Parecer Técnico e os quesitos técnicos dentro do prazo estipulado;\n'+
-      '- Acompanhar a diligência pericial oficial e apresentar parecer divergente/impugnação quando necessário.\n\n'+
-      '4. OBRIGAÇÕES DA CONTRATANTE\n'+
-      '- Fornecer todas as informações, contratos, projetos executivos, notas fiscais e trocas de mensagens necessárias à análise do caso;\n'+
