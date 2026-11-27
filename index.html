@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>SVoc: O Perito ao Seu Lado</title>
+<link rel="manifest" href="/manifest.json" />
+<style>
+  :root { --az1:#0b1f3a; --az2:#15437d; --az3:#1e62b5; --az4:#eaf2fb; --bd:#cbdcf0; --bg:#f4f7fb; }
+  * { box-sizing:border-box; margin:0; padding:0; font-family:'Segoe UI',Arial,sans-serif; }
+  body { background:var(--bg); color:#1a2433; display:flex; min-height:100vh; }
+  .side { width:255px; background:linear-gradient(180deg,var(--az1),var(--az2)); color:#fff; padding:20px 14px; position:fixed; height:100vh; display:flex; flex-direction:column; z-index:10; }
+  .side h1 { font-size:17px; margin:6px 0 3px; }
+  .side p { font-size:11.5px; color:#b8cde8; margin-bottom:14px; }
+  .nav { background:none; border:none; color:#e2ecf8; text-align:left; padding:9px 12px; border-radius:7px; font-size:13px; cursor:pointer; margin-bottom:3px; width:100%; }
+  .nav.active { background:#fff; color:var(--az1); font-weight:700; }
+  .main { margin-left:255px; flex:1; padding:22px 26px 90px; max-width:1100px; }
+  .bar { background:#fff; border:1px solid var(--bd); border-radius:10px; padding:14px 18px; margin-bottom:18px; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; }
+  .pill { border:1.5px solid var(--bd); background:var(--bg); color:var(--az2); padding:7px 13px; border-radius:20px; font-size:12.5px; font-weight:600; cursor:pointer; }
+  .pill.active { background:var(--az2); border-color:var(--az2); color:#fff; }
+  .card { background:#fff; border:1px solid var(--bd); border-radius:12px; padding:20px; margin-bottom:16px; }
+  .card h2 { color:var(--az1); font-size:18px; margin-bottom:6px; }
+  .g2 { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  .g3 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:12px; }
+  .fg { display:flex; flex-direction:column; gap:4px; margin-bottom:10px; }
+  label { font-size:12px; font-weight:600; color:var(--az1); }
+  input, select { padding:8px 10px; border:1.5px solid var(--bd); border-radius:7px; font-size:13.5px; }
+  .btn { background:var(--az2); color:#fff; border:none; padding:9px 14px; border-radius:7px; font-size:13px; font-weight:600; cursor:pointer; margin-right:6px; margin-bottom:6px; }
+  .btn-w { background:#185abd; }
+  .btn-s { background:#157347; }
+  .out { background:#f9fbfe; border:1.5px solid var(--bd); border-radius:8px; padding:18px; font-family:'Times New Roman',serif; font-size:14.5px; line-height:1.55; white-space:pre-wrap; margin-top:10px; }
+  .chk { display:flex; gap:10px; padding:10px; border:1px solid var(--bd); border-radius:7px; margin-bottom:7px; cursor:pointer; font-size:13.5px; }
+  .chk.ok { background:#edf7f1; text-decoration:line-through; color:#496b58; }
+  table { width:100%; border-collapse:collapse; margin-top:10px; font-size:13px; }
+  th { background:var(--az1); color:#fff; padding:8px; text-align:left; }
+  td { border-bottom:1px solid var(--bd); padding:8px; }
+  .sec { display:none; }
+  .sec.active { display:block; }
+  .mob-nav { display:none; }
+  @media(max-width:850px){ .side{display:none;} .main{margin-left:0;padding:14px 14px 85px;} .g2,.g3{grid-template-columns:1fr;} .mob-nav{display:flex;position:fixed;bottom:0;left:0;right:0;background:#0b1f3a;padding:6px 4px;overflow-x:auto;z-index:99;border-top:2px solid #1e62b5;} .mob-nav button{flex:1;min-width:64px;background:none;border:none;color:#cbdcf0;font-size:10.5px;font-weight:600;padding:6px 3px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;} .mob-nav button.active{color:#fff;background:#15437d;border-radius:6px;} }
+</style>
+</head>
+<body>
+<aside class="side">
+  <span style="background:var(--az3^);font-size:10px;font-weight:700;padding:3px 7px;border-radius:4px;width:fit-content;">METODOLOGIA SVOC v4.1</span>
+  <h1>SVoc: O Perito ao Seu Lado</h1>
+  <p>Pericia Judicial e Assistencia Tecnica</p>
+  <button type="button" class="nav active" data-sec="ficha" onclick="aba('ficha',this^)">Ficha Mestra</button>
+  <button type="button" class="nav" data-sec="chk" onclick="aba('chk',this^)">Checklist de Vistoria</button>
+  <button type="button" class="nav" data-sec="gut" onclick="aba('gut',this^)">Planilha IBAPE e GUT</button>
+  <button type="button" class="nav" data-sec="hon" onclick="aba('hon',this^)">Honorarios / Contrato</button>
+  <button type="button" class="nav" data-sec="mar" onclick="aba('mar',this^)">Marcacao / Diligencia</button>
+  <button type="button" class="nav" data-sec="lau" onclick="aba('lau',this^)">Laudo / Parecer Tecnico</button>
+  <button type="button" class="nav" data-sec="que" onclick="aba('que',this^)">Quesitos</button>
+  <button type="button" class="nav" data-sec="imp" onclick="aba('imp',this^)">Replica / Impugnacao</button>
+</aside>
+<nav class="mob-nav">
+  <button type="button" class="nav active" data-sec="ficha" onclick="aba('ficha',this^)">Ficha</button>
+  <button type="button" class="nav" data-sec="chk" onclick="aba('chk',this^)">Vistoria</button>
+  <button type="button" class="nav" data-sec="gut" onclick="aba('gut',this^)">IBAPE</button>
+  <button type="button" class="nav" data-sec="hon" onclick="aba('hon',this^)">Contrato</button>
+  <button type="button" class="nav" data-sec="mar" onclick="aba('mar',this^)">Data</button>
+  <button type="button" class="nav" data-sec="lau" onclick="aba('lau',this^)">Parecer</button>
+  <button type="button" class="nav" data-sec="que" onclick="aba('que',this^)">Quesitos</button>
+  <button type="button" class="nav" data-sec="imp" onclick="aba('imp',this^)">Replica</button>
+</nav>
+<main class="main">
+  <div class="bar">
+    <div><strong style="font-size:13px;color:var(--az1^);">MODO ATIVO:</strong> <span id="okBadge" style="font-size:11px;background:#dc3545;color:#fff;padding:2px 7px;border-radius:10px;">Carregando</span></div>
+    <div>
+      <button type="button" class="pill active" onclick="obj('pat',this^)">Patologias</button>
+      <button type="button" class="pill" onclick="obj('mar',this^)">Marcenaria</button>
+      <button type="button" class="pill" onclick="obj('ava',this^)">Avaliacao (Inferencia)</button>
+    </div>
+  </div>
+  <section id="sec-ficha" class="sec active">
+    <div class="card">
+      <h2>Ficha Mestra do Processo / Contrato</h2>
+      <div class="g2">
+        <div class="fg"><label>Atuacao Profissional (Muda todas as pecas)</label><select id="at" onchange="upd(^)"><option>Perito(a) do Juizo</option><option>Assistente Tecnico(a) da Parte</option></select></div>
+        <div class="fg"><label>Processo n. (ou Extrajudicial)</label><input id="pr" placeholder="5989205-71.2025.8.09.0051" oninput="upd(^)"></div>
+      </div>
+      <div class="g2">
+        <div class="fg"><label>Juizo / Vara e Comarca</label><input id="ju" placeholder="Vara Civel da Comarca de Sao Paulo/SP" oninput="upd(^)"></div>
+        <div class="fg"><label>Registro (CAU / CREA)</label><input id="rg" placeholder="Arquiteta e Urbanista - CAU A25972-1" oninput="upd(^)"></div>
+      </div>
+      <div class="g2">
+        <div class="fg"><label>Parte Autora / Contratante</label><input id="au" placeholder="Nome completo da Parte Autora / Cliente" oninput="upd(^)"></div>
+        <div class="fg"><label>Parte Re / Empresa Contratada</label><input id="re" placeholder="Nome da Parte Re" oninput="upd(^)"></div>
+      </div>
+      <div class="g3">
+        <div class="fg"><label>Seu Nome Completo</label><input id="pe" placeholder="Seu nome profissional" oninput="upd(^)"></div>
+        <div class="fg"><label>Cidade e Data</label><input id="cid" placeholder="Sao Paulo, 27 de novembro de 2026" oninput="upd(^)"></div>
+        <div class="fg"><label>Prazo Entrega (dias uteis)</label><input id="prz" value="30" oninput="upd(^)"></div>
+      </div>
+      <div class="g2">
+        <div class="fg"><label>Data e Hora da Vistoria</label><input id="dt" placeholder="17/11/2026 as 09h00" oninput="upd(^)"></div>
+        <div class="fg"><label>Endereco do Imovel Vistoriado</label><input id="en" placeholder="Rua, n., Bairro, Cidade/UF" oninput="upd(^)"></div>
+      </div>
+      <button type="button" class="btn btn-s" onclick="save(^)">Salvar Dados</button><span id="msg" style="font-size:13px;color:#157347;font-weight:700;"></span>
+    </div>
+  </section>
+  <section id="sec-chk" class="sec"><div class="card"><h2>Checklist de Vistoria (<span id="lChk">Patologias Construtivas</span>)</h2><div id="bChk"></div></div></section>
