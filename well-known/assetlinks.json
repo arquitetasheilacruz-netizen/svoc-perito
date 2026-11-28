@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "app.netlify.svocperito.twa",
+        "sha256_cert_fingerprints": ["68:16:D7:B3:36:43:42:FA:45:CD:7F:81:D0:4A:D7:0F:C7:6B:E8:97:F3:AB:F7:3A:8A:85:94:51:BB:46:E2:AD"]
+      }
+    }]
