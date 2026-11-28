@@ -76,6 +76,11 @@
   <section id="sec-ficha" class="sec active">
     <div class="card">
       <h2>Ficha Mestra do Processo / Contrato</h2>
+            <div class="g2" style="background:var(--az4);padding:10px;border-radius:8px;margin-bottom:12px;">
+        <div class="fg" style="margin:0;"><label>Carregar Processo / Caso Salvo na Memoria</label><select id="listaCasos" onchange="carregarCaso(this.value)"><option value="">-- Selecione um processo salvo --</option></select></div>
+        <div class="fg" style="margin:0;justify-content:flex-end;"><button type="button" class="btn" style="margin:0;" onclick="novoCaso()">+ Novo Processo (Limpar Tela)</button></div>
+      </div>
+
       <div class="g2">
         <div class="fg"><label>Atuacao Profissional (Adapta todas as pecas)</label><select id="at" onchange="upd()"><option>Perito(a) do Juizo</option><option>Assistente Tecnico(a) da Parte</option></select></div>
         <div class="fg"><label>Processo n. (ou Extrajudicial)</label><input id="pr" placeholder="5989205-71.2025.8.09.0051" oninput="upd()"></div>
@@ -592,25 +597,56 @@ ${pe} - ${rg}`;
 function cp(id){navigator.clipboard.writeText(document.getElementById(id).innerText);alert('Documento copiado!');}
 function wd(id,nm){var b=new Blob(['\ufeff',document.getElementById(id).innerText],{type:'application/msword'});var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=nm+'.doc';a.click();}
 function wdLaudo(){
-  var txt=document.getElementById('dLau').innerText.replace(/\n/g,'<br>');
-  var imgs=FOTOS.map(function(f,i){
+  var txt=document.getElementById('dLau').innerText.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\n/g,'<br>');
+  var parts='',imgs='';
+  FOTOS.forEach(function(f,i){
     var num=(i+1<10?'0'+(i+1):(i+1));
-    return '<div style="margin:16px 0;text-align:center;"><img src="'+f.src+'" width="460"/><p style="font-size:11pt;"><b>Figura '+num+':</b> '+f.leg+'</p></div>';
-  }).join('');
-  var doc='<html><head><meta charset="utf-8"></head><body style="font-family:Times New Roman,serif;font-size:12pt;line-height:1.5;">'+txt+'<hr><h3>ANEXO FOTOGRAFICO</h3>'+imgs+'</body></html>';
-  var b=new Blob(['\ufeff',doc],{type:'application/msword'});
+    var cid='foto'+num+'@svoc';
+    var b64=f.src.split(',')[1];
+    imgs+='<p style="text-align:center;margin-top:16px;"><img src="cid:'+cid+'" width="460"/><br><b>Figura '+num+':</b> '+f.leg+'</p>';
+    parts+='--BOUNDARY_SVOC\r\nContent-Type: image/jpeg\r\nContent-Transfer-Encoding: base64\r\nContent-Location: cid:'+cid+'\r\nContent-ID: <'+cid+'>\r\n\r\n'+b64+'\r\n\r\n';
+  });
+  var html='<html><head><meta charset="utf-8"></head><body style="font-family:Times New Roman,serif;font-size:12pt;line-height:1.5;">'+txt+(FOTOS.length?'<hr><h3>ANEXO FOTOGRAFICO DA VISTORIA</h3>'+imgs:'')+'</body></html>';
+  var mhtml='MIME-Version: 1.0\r\nContent-Type: multipart/related; boundary="BOUNDARY_SVOC"\r\n\r\n--BOUNDARY_SVOC\r\nContent-Type: text/html; charset="utf-8"\r\nContent-Transfer-Encoding: 8bit\r\n\r\n'+html+'\r\n\r\n'+parts+'--BOUNDARY_SVOC--';
+  var b=new Blob(['\ufeff',mhtml],{type:'application/msword'});
   var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='Laudo_ou_Parecer_Completo_SVoc.doc';a.click();
 }
+var IDS=['at','pr','ju','rg','au','re','pe','cid','prz','dt','en','ib','vh','e1','e2','e3','e4','e5','e6','e7','e8','e9','aux','auxNome','bk','cc','px','nr35','aArea','aPad','iPon','iRef'];
+function atualizarListaCasos(){
+  var db=JSON.parse(localStorage.getItem('svoc_casos')||'{}');
+  var sel=document.getElementById('listaCasos');if(!sel)return;
+  sel.innerHTML='<option value="">-- Selecione um processo salvo ('+Object.keys(db).length+') --</option>'+Object.keys(db).map(function(k){return '<option value="'+k+'">'+k+'</option>';}).join('');
+}
 function save(){
-  var ids=['at','pr','ju','rg','au','re','pe','cid','prz','dt','en','ib','vh','e1','e2','e3','e4','e5','e6','e7','e8','e9','aux','auxNome','bk','cc','px','nr35','aArea','aPad','iPon','iRef'];
-  var o={};ids.forEach(function(k){if(document.getElementById(k))o[k]=document.getElementById(k).value;});
+  var o={};IDS.forEach(function(k){if(document.getElementById(k))o[k]=document.getElementById(k).value;});
+  o.ANOMS=ANOMS;o.G=G;o.AMOS=AMOS;o.QUES=QUES;
   localStorage.setItem('svoc_v6',JSON.stringify(o));
-  document.getElementById('msg').innerText=' Salvo!';setTimeout(function(){document.getElementById('msg').innerText='';},2500);
+  var chave=(o.pr||'Sem_Numero')+' - '+(o.au||'Cliente');
+  var db=JSON.parse(localStorage.getItem('svoc_casos')||'{}');
+  db[chave]=o;
+  localStorage.setItem('svoc_casos',JSON.stringify(db));
+  atualizarListaCasos();
+  document.getElementById('msg').innerText=' Salvo na memoria ('+chave+')!';
+  setTimeout(function(){document.getElementById('msg').innerText='';},3000);
+}
+function carregarCaso(chave){
+  if(!chave)return;
+  var db=JSON.parse(localStorage.getItem('svoc_casos')||'{}');
+  var o=db[chave];if(!o)return;
+  IDS.forEach(function(k){if(document.getElementById(k)&&o[k]!==undefined)document.getElementById(k).value=o[k];});
+  if(o.ANOMS)ANOMS=o.ANOMS;if(o.G)G=o.G;if(o.AMOS)AMOS=o.AMOS;if(o.QUES)QUES=o.QUES;
+  rChk();calc();rG();
+}
+function novoCaso(){
+  if(!confirm('Limpar os dados da tela para iniciar um novo processo? (Os processos ja salvos continuam guardados na lista acima)'))return;
+  ['pr','ju','au','re','dt','en','bk','cc','px','iPon','iRef'].forEach(function(k){if(document.getElementById(k))document.getElementById(k).value='';});
+  FOTOS=[];rFotos();upd();
 }
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js');}
-var s=localStorage.getItem('svoc_v6');if(s){var o=JSON.parse(s);Object.keys(o).forEach(function(k){if(document.getElementById(k))document.getElementById(k).value=o[k];});}
-rChk();calc();rG();
+var s=localStorage.getItem('svoc_v6');if(s){var o=JSON.parse(s);IDS.forEach(function(k){if(document.getElementById(k)&&o[k]!==undefined)document.getElementById(k).value=o[k];});}
+atualizarListaCasos();rChk();calc();rG();
 var b=document.getElementById('okBadge');b.innerText='Sistema Ativo OK';b.style.background='#157347';
 </script>
 </body>
 </html>
+
