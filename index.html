@@ -595,22 +595,42 @@ ${pe} - ${rg}`;
 }
 
 function cp(id){navigator.clipboard.writeText(document.getElementById(id).innerText);alert('Documento copiado!');}
-function wd(id,nm){var b=new Blob(['\ufeff',document.getElementById(id).innerText],{type:'application/msword'});var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=nm+'.doc';a.click();}
-function wdLaudo(){
-  var txt=document.getElementById('dLau').innerText.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\n/g,'<br>');
-  var parts='',imgs='';
-  FOTOS.forEach(function(f,i){
-    var num=(i+1<10?'0'+(i+1):(i+1));
-    var cid='foto'+num+'@svoc';
-    var b64=f.src.split(',')[1];
-    imgs+='<p style="text-align:center;margin-top:16px;"><img src="cid:'+cid+'" width="460"/><br><b>Figura '+num+':</b> '+f.leg+'</p>';
-    parts+='--BOUNDARY_SVOC\r\nContent-Type: image/jpeg\r\nContent-Transfer-Encoding: base64\r\nContent-Location: cid:'+cid+'\r\nContent-ID: <'+cid+'>\r\n\r\n'+b64+'\r\n\r\n';
-  });
-  var html='<html><head><meta charset="utf-8"></head><body style="font-family:Times New Roman,serif;font-size:12pt;line-height:1.5;">'+txt+(FOTOS.length?'<hr><h3>ANEXO FOTOGRAFICO DA VISTORIA</h3>'+imgs:'')+'</body></html>';
-  var mhtml='MIME-Version: 1.0\r\nContent-Type: multipart/related; boundary="BOUNDARY_SVOC"\r\n\r\n--BOUNDARY_SVOC\r\nContent-Type: text/html; charset="utf-8"\r\nContent-Transfer-Encoding: 8bit\r\n\r\n'+html+'\r\n\r\n'+parts+'--BOUNDARY_SVOC--';
-  var b=new Blob(['\ufeff',mhtml],{type:'application/msword'});
-  var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='Laudo_ou_Parecer_Completo_SVoc.doc';a.click();
+function gerarWordABNT(textoBruto, nomeArquivo, incluirFotos) {
+  var linhas = textoBruto.split('\n');
+  var corpoHtml = linhas.map(function(linha) {
+    var t = linha.trim();
+    if (!t) return '<p style="margin:0 0 8pt 0;">&nbsp;</p>';
+    var ehTitulo = (/^([0-9]+(\.[0-9]+)?\.?\s+[A-ZÀ-Ú]|MM\.|PROCESSO|AUTOR|REU|CONTRAT|TERMO|PARECER|LAUDO|QUESITO|RESPOSTA|DEFINICOES|RESSALVAS|IMPORTANTE|CONCLUSAO|MANIFESTACAO|FORMULACAO|RESPOSTAS)/.test(t));
+    if (ehTitulo) {
+      return '<p style="margin:12pt 0 6pt 0;font-weight:bold;text-align:left;line-height:150%;">' + t + '</p>';
+    }
+    return '<p style="margin:0 0 8pt 0;text-align:justify;text-indent:1.25cm;line-height:150%;">' + t + '</p>';
+  }).join('');
+
+  var blocoFotos = '';
+  if (incluirFotos && FOTOS.length) {
+    blocoFotos = '<br clear="all" style="page-break-before:always;"/><p style="font-weight:bold;font-size:12pt;margin-bottom:12pt;">ANEXO – REGISTRO FOTOGRAFICO DA VISTORIA</p>';
+    FOTOS.forEach(function(f, i) {
+      var num = (i + 1 < 10 ? '0' + (i + 1) : (i + 1));
+      blocoFotos += '<div style="text-align:center;margin:14pt 0;page-break-inside:avoid;"><img src="' + f.src + '" width="430" style="border:1px solid #999;"/><p style="text-align:center;font-size:10.5pt;font-weight:bold;margin-top:4pt;">Figura ' + num + ' – ' + f.leg + '</p></div>';
+    });
+  }
+
+  var docHtml = '<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://w3.org">' +
+    '<head><meta charset="utf-8"><style>' +
+    '@page Section1 { size:595.3pt 841.9pt; margin:85.05pt 56.7pt 56.7pt 85.05pt; mso-header-margin:35.4pt; mso-footer-margin:35.4pt; }' +
+    'div.Section1 { page:Section1; font-family:"Times New Roman",serif; font-size:12pt; color:#000000; }' +
+    '</style></head><body><div class="Section1">' + corpoHtml + blocoFotos + '</div></body></html>';
+
+  var b = new Blob(['\ufeff', docHtml], { type: 'application/msword;charset=utf-8' });
+  var a = document.createElement('a');
+  a.href = URL.createObjectURL(b);
+  a.download = nomeArquivo + '.doc';
+  a.click();
 }
+function wd(id, nm) { gerarWordABNT(document.getElementById(id).innerText, nm, false); }
+function wdLaudo() { gerarWordABNT(document.getElementById('dLau').innerText, 'Laudo_ou_Parecer_ABNT_SVoc', true); }
+
 var IDS=['at','pr','ju','rg','au','re','pe','cid','prz','dt','en','ib','vh','e1','e2','e3','e4','e5','e6','e7','e8','e9','aux','auxNome','bk','cc','px','nr35','aArea','aPad','iPon','iRef'];
 function atualizarListaCasos(){
   var db=JSON.parse(localStorage.getItem('svoc_casos')||'{}');
